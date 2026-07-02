@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "JgdxWxLwgSbYA8Bpbnem0hxZHt42P76AQrMpjxMy7VM=",
+  "Source": "NumberGuessGameApi",
+  "BasePath": "_content/NumberGuessGameApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}
