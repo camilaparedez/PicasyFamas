@@ -45,9 +45,23 @@ builder.Services.AddOpenApi();
 
 // Register services
 builder.Services.AddScoped<IGameService, GameService>();
-builder.Services.AddSingleton<IGameEngine, FictitiousGameEngine>();
+builder.Services.AddSingleton<IGameEngine, GameEngine>();
+
+// Configurar CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:3000", "http://127.0.0.1:3000") // Asegúrate que este sea el puerto de tu frontend
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
 
 var app = builder.Build();
+
+app.UseCors("AllowFrontend");
 
 // Ensure the SQLite database is created
 using (var scope = app.Services.CreateScope())

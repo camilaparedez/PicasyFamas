@@ -233,32 +233,13 @@ namespace ESCMB.GameCore
         (int Famas, int Picas) Evaluate(string secret, string guess);
     }
 
-    // Implementación ficticia para que el proyecto sea ejecutable
-    public class FictitiousGameEngine : IGameEngine
+    // Implementación real utilizando el paquete NuGet ESCMB.GameCore
+    public class GameEngine : IGameEngine
     {
         public (int Famas, int Picas) Evaluate(string secret, string guess)
         {
-            if (secret == guess)
-            {
-                return (4, 0);
-            }
-
-            int famas = 0;
-            int picas = 0;
-
-            for (int i = 0; i < 4; i++)
-            {
-                if (guess[i] == secret[i])
-                {
-                    famas++;
-                }
-                else if (secret.Contains(guess[i]))
-                {
-                    picas++;
-                }
-            }
-
-            return (famas, picas);
+            var result = global::GameCore.Evaluator.ValidateAttempt(secret, guess);
+            return (result.Fama, result.Pica);
         }
     }
 }
